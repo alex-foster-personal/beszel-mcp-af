@@ -1,0 +1,15 @@
+# Copy to config.toml, edit, and keep it private: chmod 600 config.toml
+
+# Where your Beszel hub answers. Use https:// if it is on another machine.
+hub_url = "http://127.0.0.1:8090"
+
+# A regular Beszel user (not a superuser) that can see the systems you want.
+email = "monitor@example.com"
+# Put its password between the quotes. The server will not start while this is empty.
+password = ""
+
+# The MCP server listens on 127.0.0.1 at this port.
+port = 8765
+
+# Host header values the MCP endpoint accepts. Anything else gets HTTP 421.
+allowed_hosts = ["127.0.0.1:*", "localhost:*"]

@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: pipx install uv
+      # Not every runner image has the pipx bin folder on PATH.
+      - run: pipx environment --value PIPX_BIN_DIR >> "$GITHUB_PATH"
+      - run: uv run --locked --extra dev pytest -q
+      - run: uv run --locked --extra dev ruff check .
+      - run: uv run --locked --extra dev mypy
