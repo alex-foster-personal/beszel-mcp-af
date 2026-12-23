@@ -4,6 +4,8 @@ A read-only MCP server over the API of a [Beszel](https://github.com/henrygd/bes
 
 Started Wed 21 Oct 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![An agent's questions to a made-up Beszel hub: one of three servers is nearly out of memory, one container is using most of it, and a memory alert has fired.](docs/demo.svg)
+
 This is an independent project, not part of Beszel.
 
 ## Requirements
