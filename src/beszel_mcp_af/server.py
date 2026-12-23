@@ -15,6 +15,7 @@ import time
 import tomllib
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Literal
 
@@ -178,7 +179,7 @@ def _tool_result(payload: dict[str, Any]) -> CallToolResult:
 
 def create_server(cfg: Cfg, cache: TtlCache, hub: Hub | None = None) -> MCPServer:
     reader = hub or Hub(cfg)
-    server: MCPServer = MCPServer(SERVER_NAME, instructions=(
+    server: MCPServer = MCPServer(SERVER_NAME, version=version("beszel-mcp-af"), instructions=(
         "Read-only view of a Beszel hub: monitored systems with live CPU, memory, disk and load, "
         f"their stats history, container stats and alerts. Results are cached {CACHE_TTL_S:.0f} s. {INFO_GLOSSARY}."))
 
